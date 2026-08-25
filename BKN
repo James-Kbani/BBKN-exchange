@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBKN Exchange</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #070b12;
+    color: #ffffff;
+}
+
+header {
+    background: #0d131d;
+    border-bottom: 1px solid #202938;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #00d084;
+}
+
+nav a {
+    color: #aeb8c7;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #00d084;
+}
+
+.hero {
+    padding: 45px 6% 25px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #8994a5;
+}
+
+.market-grid {
+    padding: 20px 6%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: #0d131d;
+    border: 1px solid #202938;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card-title {
+    color: #8d99aa;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.card-value {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.green {
+    color: #00d084;
+}
+
+.red {
+    color: #ff5263;
+}
+
+.main {
+    padding: 20px 6%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: #0d131d;
+    border: 1px solid #202938;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.stock-name {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.stock-symbol {
+    color: #8d99aa;
+    margin-top: 5px;
+}
+
+.price {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+canvas {
+    width: 100%;
+    height: 300px;
+    background: #080d15;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.trade-box h2 {
+    margin-bottom: 18px;
+}
+
+.balance {
+    background: #080d15;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.balance span {
+    display: block;
+    color: #8d99aa;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    background: #080d15;
+    border: 1px solid #293445;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+button {
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.buy {
+    background: #00d084;
+    color: #00150d;
+}
+
+.sell {
+    background: #ff5263;
+    color: white;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+.portfolio {
+    margin: 20px 6%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #202938;
+}
+
+th {
+    color: #8994a5;
+    font-size: 13px;
+}
+
+.history {
+    margin-top: 25px;
+}
+
+.notice {
+    margin: 25px 6%;
+    padding: 15px;
+    background: #171d27;
+    border: 1px solid #303a4b;
+    border-radius: 8px;
+    color: #9da8b8;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #657184;
+}
+
+@media (max-width: 800px) {
+    .market-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 500px) {
+    .market-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BBKN<span> EXCHANGE</span></div>
+
+    <nav>
+        <a href="#market">Market</a>
+        <a href="#trade">Trade</a>
+        <a href="#portfolio">Portfolio</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>BBKN Exchange</h1>
+    <p>Your first digital stock-market simulator.</p>
+</section>
+
+<section class="market-grid" id="market">
+
+    <div class="card">
+        <div class="card-title">BBKN PRICE</div>
+        <div class="card-value" id="marketPrice">₹125.00</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">24H CHANGE</div>
+        <div class="card-value green" id="change">+2.45%</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">VOLUME</div>
+        <div class="card-value" id="volume">12,450</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">MARKET STATUS</div>
+        <div class="card-value green">OPEN</div>
+    </div>
+
+</section>
+
+<section class="main">
+
+    <div class="panel">
+
+        <div class="stock-header">
+
+            <div>
+                <div class="stock-name">BBKN</div>
+                <div class="stock-symbol">BBKN / Indian Rupee</div>
+            </div>
+
+            <div>
+                <div class="price" id="bigPrice">₹125.00</div>
+                <div class="green" id="priceChange">+2.45%</div>
+            </div>
+
+        </div>
+
+        <canvas id="chart" width="900" height="300"></canvas>
+
+    </div>
+
+
+    <div class="panel trade-box" id="trade">
+
+        <h2>Trade BBKN</h2>
+
+        <div class="balance">
+            <span>Virtual Balance</span>
+            <strong id="balance">₹100,000.00</strong>
+        </div>
+
+        <label>Quantity</label>
+
+        <input
+            type="number"
+            id="quantity"
+            placeholder="Enter quantity"
+            min="1"
+            value="1"
+        >
+
+        <div class="buttons">
+
+            <button class="buy" onclick="buyStock()">
+                BUY BBKN
+            </button>
+
+            <button class="sell" onclick="sellStock()">
+                SELL BBKN
+            </button>
+
+        </div>
+
+        <p id="message" style="margin-top:18px;color:#8994a5;"></p>
+
+    </div>
+
+</section>
+
+
+<section class="panel portfolio" id="portfolio">
+
+    <h2>Your Portfolio</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Stock</th>
+                <th>Quantity</th>
+                <th>Average Price</th>
+                <th>Current Value</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td><strong>BBKN</strong></td>
+                <td id="shares">0</td>
+                <td id="average">₹0.00</td>
+                <td id="value">₹0.00</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="history">
+
+        <h2>Order History</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Stock</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+
+            <tbody id="history">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<div class="notice">
+    <strong>DEMO ONLY:</strong>
+    BBKN Exchange is currently a simulated trading website.
+    No real securities, investments, deposits or withdrawals are supported.
+</div>
+
+
+<footer>
+    © 2026 BBKN Exchange — Demo Stock Market
+</footer>
+
+
+<script>
+
+let price = 125.00;
+
+let balance = 100000;
+
+let shares = 0;
+
+let totalInvested = 0;
+
+let prices = [];
+
+
+// Generate initial chart data
+
+for (let i = 0; i < 50; i++) {
+
+    prices.push(
+        120 + Math.random() * 10
+    );
+
+}
+
+
+// Format Indian Rupee
+
+function money(number) {
+
+    return "₹" + number.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+// Update website
+
+function updateDisplay() {
+
+    document.getElementById("marketPrice").textContent = money(price);
+
+    document.getElementById("bigPrice").textContent = money(price);
+
+    document.getElementById("balance").textContent = money(balance);
+
+    document.getElementById("shares").textContent = shares;
+
+    document.getElementById("value").textContent =
+        money(shares * price);
+
+    if (shares > 0) {
+
+        document.getElementById("average").textContent =
+            money(totalInvested / shares);
+
+    } else {
+
+        document.getElementById("average").textContent =
+            money(0);
+
+    }
+
+}
+
+
+// BUY
+
+function buyStock() {
+
+    let quantity =
+        parseInt(document.getElementById("quantity").value);
+
+    if (!quantity || quantity <= 0) {
+
+        showMessage("Enter a valid quantity.");
+
+        return;
+    }
+
+    let cost = quantity * price;
+
+    if (cost > balance) {
+
+        showMessage("Insufficient virtual balance.");
+
+        return;
+    }
+
+    balance -= cost;
+
+    shares += quantity;
+
+    totalInvested += cost;
+
+    addHistory("BUY", quantity, price);
+
+    showMessage(
+        "Successfully bought " +
+        quantity +
+        " BBKN shares."
+    );
+
+    updateDisplay();
+
+}
+
+
+// SELL
+
+function sellStock() {
+
+    let quantity =
+        parseInt(document.getElementById("quantity").value);
+
+    if (!quantity || quantity <= 0) {
+
+        showMessage("Enter a valid quantity.");
+
+        return;
+    }
+
+    if (quantity > shares) {
+
+        showMessage("You don't own enough BBKN shares.");
+
+        return;
+    }
+
+    let revenue = quantity * price;
+
+    balance += revenue;
+
+    shares -= quantity;
+
+    totalInvested =
+        shares === 0
+        ? 0
+        : totalInvested * (shares / (shares + quantity));
+
+    addHistory("SELL", quantity, price);
+
+    showMessage(
+        "Successfully sold " +
+        quantity +
+        " BBKN shares."
+    );
+
+    updateDisplay();
+
+}
+
+
+// Order history
+
+function addHistory(type, quantity, tradePrice) {
+
+    let table =
+        document.getElementById("history");
+
+    let row =
+        document.createElement("tr");
+
+    row.innerHTML = `
+        <td class="${type === "BUY" ? "green" : "red"}">
+            ${type}
+        </td>
+
+        <td>BBKN</td>
+
+        <td>${quantity}</td>
+
+        <td>${money(tradePrice)}</td>
+    `;
+
+    table.prepend(row);
+
+}
+
+
+// Message
+
+function showMessage(text) {
+
+    document.getElementById("message").textContent = text;
+
+}
+
+
+// Simulate market price movement
+
+function updatePrice() {
+
+    let movement =
+        (Math.random() - 0.48) * 1.5;
+
+    price += movement;
+
+    if (price < 1) {
+        price = 1;
+    }
+
+    prices.push(price);
+
+    if (prices.length > 50) {
+        prices.shift();
+    }
+
+    document.getElementById("volume").textContent =
+        Math.floor(
+            10000 + Math.random() * 10000
+        ).toLocaleString("en-IN");
+
+    drawChart();
+
+    updateDisplay();
+
+}
+
+
+// Draw chart
+
+function drawChart() {
+
+    const canvas =
+        document.getElementById("chart");
+
+    const ctx =
+        canvas.getContext("2d");
+
+    const width =
+        canvas.width;
+
+    const height =
+        canvas.height;
+
+    ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+    let min =
+        Math.min(...prices) - 2;
+
+    let max =
+        Math.max(...prices) + 2;
+
+    ctx.beginPath();
+
+    prices.forEach((value, index) => {
+
+        let x =
+            index *
+            (width / (prices.length - 1));
+
+        let y =
+            height -
+            ((value - min) /
+            (max - min)) *
+            height;
+
+        if (index === 0) {
+
+            ctx.moveTo(x, y);
+
+        } else {
+
+            ctx.lineTo(x, y);
+
+        }
+
+    });
+
+    ctx.strokeStyle = "#00d084";
+
+    ctx.lineWidth = 3;
+
+    ctx.stroke();
+
+}
+
+
+// Start
+
+updateDisplay();
+
+drawChart();
+
+
+// Update simulated market every 3 seconds
+
+setInterval(updatePrice, 3000);
+
+</script>
+
+</body>
+</html>
